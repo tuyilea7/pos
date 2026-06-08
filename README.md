@@ -1,36 +1,218 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bar Stock & Order Management System
 
-## Getting Started
+A modern, responsive web application for bar/restaurant stock and ordering management with real-time database integration.
 
-First, run the development server:
+🔗 **Live Demo:** [https://bar-management-system-psi.vercel.app](https://bar-management-system-psi.vercel.app)
 
+## 🚀 Features
+
+### Authentication
+- Role-based login system with Supabase Auth (Admin, Store Keeper, Waiter)
+- Secure authentication and authorization
+- Row Level Security (RLS) policies
+
+### Admin Dashboard
+- Overview statistics (Total Products, Stock, Orders, Sales)
+- Quick action buttons
+- Sales analytics and reporting
+- Product management
+- User management
+- Top products by stock
+- Recent orders view
+
+### Store Keeper Module
+- Stock management (Add/Reduce stock)
+- Stock history tracking
+- Order approval system
+- Low stock alerts (< 10 units)
+- Product inventory overview
+
+### Waiter Module
+- Quick product selection cards
+- Create new orders
+- Cart management
+- Order tracking by status
+- Personal order history
+
+### Order Management
+- Order status workflow: Pending → Approved → Delivered
+- Automatic stock reduction on approval
+- Detailed order views with line items
+- Real-time order tracking
+
+## 🛠️ Tech Stack
+
+- **Framework:** Next.js 16 with App Router
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS v4
+- **UI Components:** Shadcn UI
+- **Database:** Supabase (PostgreSQL)
+- **Authentication:** Supabase Auth
+- **PWA:** next-pwa (Installable on devices)
+- **Deployment:** Vercel
+
+## 📦 Installation & Setup
+
+### 1. Clone the repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/tuyilea7/pos.git
+cd pos
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Install dependencies
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Set up Supabase
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create a Supabase account at [supabase.com](https://supabase.com)
+2. Create a new project
+3. Run the SQL schema from `supabase/schema.sql` in the SQL Editor
+4. Copy your project credentials
 
-## Learn More
+### 4. Configure Environment Variables
 
-To learn more about Next.js, take a look at the following resources:
+Create a `.env.local` file in the root directory:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+See `.env.local.example` for reference.
 
-## Deploy on Vercel
+### 5. Run the development server
+```bash
+npm run dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 6. Create Users in Supabase
+
+Go to Supabase Dashboard → Authentication → Users and create:
+- Admin user (with admin role in profiles table)
+- Store Keeper user (with storekeeper role)
+- Waiter user (with waiter role)
+
+**Note:** All passwords must be at least 8 characters.
+
+## 🔐 Demo Accounts (Live Demo)
+
+| Role | Email | Password |
+|------|-------|----------|
+| Admin (Boss) | admin@gmail.com | 12345678 |
+| Store Keeper | storekeeper@demo.com | 12345678 |
+| Waiter | waiter@demo.com | 12345678 |
+
+## 📱 Progressive Web App (PWA)
+
+- **Installable** on smartphones and desktops
+- Mobile-first responsive design
+- Desktop: Sidebar navigation
+- Mobile: Bottom navigation + hamburger menu
+- Works offline (limited functionality)
+- Bar-themed UI with amber/gold colors
+- Animated icons and transitions
+
+## 🎯 Demo Flow
+
+1. **Login as Waiter** → Create order (2 Primus, 1 Fanta)
+2. Order appears as **Pending**
+3. **Login as Store Keeper** → Approve Order
+4. Stock automatically decreases
+5. **Login as Admin** → View updated sales and reports
+
+## 📊 Key Pages
+
+### Admin
+- `/admin` - Dashboard with analytics
+- `/admin/products` - Product management
+- `/admin/users` - User management
+- `/admin/sales` - Sales reports
+
+### Store Keeper
+- `/storekeeper` - Dashboard with low stock alerts
+- `/storekeeper/stock` - Stock management
+- `/storekeeper/orders` - Order approval
+
+### Waiter
+- `/waiter` - Dashboard with quick product access
+- `/waiter/create-order` - Create new orders
+
+## 🎨 UI Features
+
+- Clean, professional POS design
+- Modern cards and tables
+- Status badges (color-coded)
+- Smooth animations
+- Dark mode ready (Tailwind support)
+- Responsive grid layouts
+
+## 💾 Database Schema
+
+The application uses Supabase (PostgreSQL) with the following tables:
+
+- **profiles** - User profiles with roles
+- **products** - Product catalog with stock levels
+- **orders** - Customer orders
+- **order_items** - Order line items
+- **stock_history** - Stock movement tracking
+
+All tables have Row Level Security (RLS) policies for role-based access control.
+
+## 🔄 Order Workflow
+
+```
+Create Order (Waiter)
+    ↓
+Pending Status
+    ↓
+Approve (Store Keeper)
+    ↓
+Stock Reduction
+    ↓
+Approved Status
+    ↓
+Mark Delivered (Store Keeper)
+    ↓
+Completed
+```
+
+## 📝 Key Features
+
+- **Real-time database** with Supabase PostgreSQL
+- **Secure authentication** with role-based access
+- **Automatic stock management** - stock reduces on order approval
+- **User management** - Admin can delete users
+- **Low stock alerts** - warnings at < 10 units
+- **Order workflow** - Pending → Approved → Delivered
+- **Sales reports** - Track daily sales and top products
+- **PWA support** - Install as mobile/desktop app
+
+## 🚧 Future Enhancements
+
+- Payment processing integration
+- Receipt printing
+- Advanced analytics and charts
+- Multi-language support (French, Kinyarwanda)
+- Export reports (PDF/Excel)
+- Push notifications for orders
+- Barcode scanning
+- Customer management
+
+## 📄 Documentation
+
+- `PRODUCTION_SETUP.md` - Detailed Supabase setup guide
+- `HOW_TO_INSTALL_APP.md` - PWA installation instructions
+- `supabase/schema.sql` - Complete database schema
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 📄 License
+
+This project is open source and available under the MIT License.
